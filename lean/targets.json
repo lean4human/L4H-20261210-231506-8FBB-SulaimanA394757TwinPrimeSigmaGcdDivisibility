@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-231506-8FBB-SulaimanA394757TwinPrimeSigmaGcdDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k$ be a natural number greater than $1$. If $k-1$, $k+1$, and $\\gcd(k,\\sigma(k))$ are prime, prove that $18\\mid k$.",
+          "title": "Divisibility by eighteen in OEIS A394757",
+          "value": "The conjecture confines twin-prime centers whose divisor-sum gcd is prime to multiples of eighteen."
+        },
+        "zh": {
+          "statement": "设 $k$ 是大于 $1$ 的自然数。若 $k-1$、$k+1$ 和 $\\gcd(k,\\sigma(k))$ 都是素数，证明 $18\\mid k$。",
+          "title": "OEIS A394757 数列项的十八整除性",
+          "value": "该猜想断言，与自身正因数之和的最大公因数为素数的孪生素数中心都落在十八的倍数中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aied Sulaiman"
+        ],
+        "locator": "A394757, first conjecture in COMMENTS, “Conjecture: all terms are divisible by 18.” The sequence heading defines the terms. AUTHOR credits Aied Sulaiman, March 31, 2026.",
+        "path": "README.md",
+        "prior_credit": "The OEIS AUTHOR field credits Aied Sulaiman. Trureturing supplies a Lean proof of the divisibility conjecture.",
+        "revision": "28ec1261bebba5e8c77c7c0d7c4d2177e42d5291",
+        "sha256": "5ee72c4a50aa175f26889590f884d24a8650a3f8ec8ca28e37e7292bf5d1a047"
+      },
+      "state": "preparing",
+      "target_digest": "f0073974321a3c0053641c06ad3db94aeba3f0edfb3254d724415141e4a0e028"
+    }
+  }
 }
