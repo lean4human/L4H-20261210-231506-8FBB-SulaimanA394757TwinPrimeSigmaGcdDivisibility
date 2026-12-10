@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At centers zero, one and two, the natural predecessor is zero or one and is therefore excluded by primality.",
+      "clause": "natural-center",
+      "conclusion": "Each admissible natural center must be a multiple of eighteen under this universal quantifier.",
+      "definitions": "The OEIS heading identifies each term as the arithmetic mean of a twin prime pair, hence an integer center.",
+      "dependencies": "Lean uses its natural number type and the arithmetic operation of predecessor subtraction on that type.",
+      "hypotheses": "The frozen condition that the center exceeds one follows from primality of the predecessor and retains every OEIS term.",
+      "nonvacuity": "The listed center eighteen belongs to the natural domain and exceeds one.",
+      "quantifiers": "The first conjecture says all terms, so the center is universally quantified over the natural numbers.",
+      "scope_and_credit": "The quantifier is the all-terms scope of the first conjecture credited to Aied Sulaiman in the original entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A predecessor of zero or one cannot pass the test. For every remaining center the subtraction agrees with ordinary subtraction.",
+      "clause": "twin-prime-neighbors",
+      "conclusion": "The neighbor tests contribute premises of the implication whose conclusion is divisibility by eighteen.",
+      "definitions": "The two integers one below and above the center differ by two and have that center as arithmetic mean.",
+      "dependencies": "The two tests use Mathlib natural primality with ordinary arithmetic on the admitted inputs.",
+      "hypotheses": "The two Lean primality premises match both neighbors in the frozen sentence and the first two tests in the source program.",
+      "nonvacuity": "At the source example eighteen, the predecessor seventeen and successor nineteen both pass the primality tests.",
+      "quantifiers": "The predecessor and successor refer to the same universally quantified center.",
+      "scope_and_credit": "The twin prime condition comes from the heading of Aied Sulaiman’s entry and is incorporated into the first conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The center exceeds one, so the sum is evaluated only on positive integers with finite positive divisor sets.",
+      "clause": "positive-divisor-sum",
+      "conclusion": "The divisor sum determines eligibility through the greatest common divisor, after which the conclusion concerns the center.",
+      "definitions": "Applying the Mathlib divisor sum function with exponent one adds each positive divisor once, as specified by the frozen definition.",
+      "dependencies": "The source’s divisor sum call is represented by the exponent-one arithmetic function from Mathlib.",
+      "hypotheses": "The divisor sum enters the greatest common divisor test at the same center used for the two neighbor tests.",
+      "nonvacuity": "For the first listed term eighteen, the six positive divisors sum to thirty-nine, as stated in the OEIS example.",
+      "quantifiers": "For each admissible center the divisor sum is evaluated at that center.",
+      "scope_and_credit": "The positive-divisor sum is the one used by the original OEIS membership test and the fixed Trureturing theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source example at twelve passes the twin prime test and fails this third premise because its greatest common divisor is four.",
+      "clause": "prime-gcd",
+      "conclusion": "When all three prime tests pass, this conjecture concludes that eighteen divides the center.",
+      "definitions": "Mathlib natural greatest common divisor is applied to the center and the sum of its positive divisors.",
+      "dependencies": "Mathlib natural primality is applied to the value of natural greatest common divisor.",
+      "hypotheses": "The heading and executable membership predicate both test primality of this greatest common divisor, which is a third premise in Lean.",
+      "nonvacuity": "The source example at eighteen passes the third premise because the greatest common divisor of eighteen and thirty-nine is three.",
+      "quantifiers": "For every allowed center the greatest common divisor compares the center with its own divisor sum.",
+      "scope_and_credit": "The first conjecture uses this prime test while the independently stated second conjecture specifies the possible resulting prime values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Twelve fails primality of the greatest common divisor, while every eligible center remains in scope.",
+      "clause": "divisibility-by-eighteen",
+      "conclusion": "The frozen conclusion and the first COMMENTS conjecture both say that eighteen divides the center.",
+      "definitions": "Divisibility of the center by eighteen means that the center is eighteen times a natural number.",
+      "dependencies": "Natural divisibility expresses the conclusion in Lean. The fixed Trureturing declaration proves exactly this implication.",
+      "hypotheses": "The lower bound and the three primality premises precede the conclusion in the Lean definition.",
+      "nonvacuity": "The eligible source example eighteen fulfills the conclusion with quotient one.",
+      "quantifiers": "The divisibility implication applies to every qualifying natural center without a search bound.",
+      "scope_and_credit": "OEIS A394757 credits Aied Sulaiman for the source entry. The Trureturing Blueprint records the later proof as Theorem 1.4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29ef7562386704bbe86a19a3a5abd2da42da6f38e0efe6d0539f1470bc1a57dd",
+  "repository": "lean4human/L4H-20261210-231506-8FBB-SulaimanA394757TwinPrimeSigmaGcdDivisibility",
+  "reviewer_operation": "site-review-hcqN1nmOMBE1FG3tF-MsWZ7GZG8EE3__ZhkYAE54-x4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first A394757 conjecture applies to all terms. The sequence heading and source programs give exactly the twin-prime-center and prime greatest common divisor tests. The frozen README and Lean target preserve the universal implication and the divisor sum definition. The lower bound on the center already follows from predecessor primality. The second COMMENTS conjecture gives a separate conclusion about the greatest common divisor and is recorded under its own problem number.",
+  "source_digest": "5ee72c4a50aa175f26889590f884d24a8650a3f8ec8ca28e37e7292bf5d1a047",
+  "target_id": "proposition"
+}
