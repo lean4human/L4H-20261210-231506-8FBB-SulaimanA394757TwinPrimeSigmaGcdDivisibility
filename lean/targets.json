@@ -24,6 +24,30 @@
           "value": "该猜想断言，与自身正因数之和的最大公因数为素数的孪生素数中心都落在十八的倍数中。"
         }
       },
+      "review": {
+        "boundary_cases": "Centers zero, one and two fail the predecessor primality test. The source example at twelve shows that the twin prime condition alone is insufficient because its greatest common divisor with its divisor sum is four.",
+        "correspondence": {
+          "conclusion": "The number eighteen divides every center that satisfies the three primality tests. The Lean target adopts this implication in the proof direction.",
+          "correspondence": "The frozen sentence and Lean definition have the same center, neighboring primes, prime greatest common divisor and divisibility direction as the first OEIS conjecture.",
+          "definitions": "A twin prime center has prime immediate neighbors. The divisor sum is the sum of the positive divisors and the greatest common divisor uses that sum and the center itself.",
+          "hypotheses": "The natural number exceeds one and both adjacent numbers and the greatest common divisor with its positive divisor sum are prime. The source program independently confirms the three prime tests.",
+          "reviewer": "site-review-hcqN1nmOMBE1FG3tF-MsWZ7GZG8EE3__ZhkYAE54-x4",
+          "scope": "The first conjecture covers all qualifying centers. The second COMMENTS conjecture concerns the possible values of the greatest common divisor and has its own permanent problem number.",
+          "source_statement": "The sequence heading defines the qualifying centers. The first conjecture in the COMMENTS section asserts that all terms are divisible by eighteen."
+        },
+        "dependencies": "Mathlib supplies the divisor sum, primality, greatest common divisor and divisibility. The fixed Trureturing theorem is evidence for the proof and is separate from the definitions of the frozen target.",
+        "domains": "The center is a natural number. A positive lower bound ensures ordinary subtraction, and the primality of the predecessor already forces the center to be at least three.",
+        "evidence": {
+          "audit_sha256": "79b92c3908bef64b061b9a480891bbd9fcfcbeab0bcd6c67465cefbadcb52b4e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29ef7562386704bbe86a19a3a5abd2da42da6f38e0efe6d0539f1470bc1a57dd"
+        },
+        "nonvacuity": "The source example at eighteen has neighboring primes seventeen and nineteen, positive divisor sum thirty-nine and greatest common divisor three. It satisfies every premise and is divisible by eighteen.",
+        "preparer": "site-publication-28ec1261bebba5e8c77c7c0d7c4d2177e42d5291",
+        "reviewer": "site-review-hcqN1nmOMBE1FG3tF-MsWZ7GZG8EE3__ZhkYAE54-x4",
+        "source_sha256": "5ee72c4a50aa175f26889590f884d24a8650a3f8ec8ca28e37e7292bf5d1a047",
+        "target_digest": "f0073974321a3c0053641c06ad3db94aeba3f0edfb3254d724415141e4a0e028"
+      },
       "source": {
         "authors": [
           "Aied Sulaiman"
@@ -34,7 +58,7 @@
         "revision": "28ec1261bebba5e8c77c7c0d7c4d2177e42d5291",
         "sha256": "5ee72c4a50aa175f26889590f884d24a8650a3f8ec8ca28e37e7292bf5d1a047"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f0073974321a3c0053641c06ad3db94aeba3f0edfb3254d724415141e4a0e028"
     }
   }

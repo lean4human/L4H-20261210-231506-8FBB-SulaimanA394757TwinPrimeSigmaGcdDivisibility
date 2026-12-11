@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be a natural number greater than $1$.",
+      "id": "natural-center",
+      "lean_fragment": "∀ k : ℕ, 1 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $k-1$, $k+1$, and",
+      "id": "twin-prime-neighbors",
+      "lean_fragment": "Nat.Prime (k - 1) →\n    Nat.Prime (k + 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sigma(k)$ is the sum of the positive divisors of $k$.",
+      "id": "positive-divisor-sum",
+      "lean_fragment": "ArithmeticFunction.sigma 1 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gcd(k,\\sigma(k))$ are prime",
+      "id": "prime-gcd",
+      "lean_fragment": "Nat.Prime (Nat.gcd k (ArithmeticFunction.sigma 1 k)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prove that $18\\mid k$.",
+      "id": "divisibility-by-eighteen",
+      "lean_fragment": "18 ∣ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-28ec1261bebba5e8c77c7c0d7c4d2177e42d5291",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states this restriction for every natural number greater than one whose two neighbors and whose greatest common divisor with its positive divisor sum are prime.",
+      "credit": "The original conjecture appears in OEIS entry A394757, which credits Aied Sulaiman and is dated March 31, 2026. Trureturing supplies a formal proof of the first conjecture, recorded as Theorem 1.4 in its Blueprint.",
+      "motivation": "The sequence selects twin prime centers by a primality test involving the sum of their positive divisors. The first conjecture asks whether every center that passes this test is a multiple of eighteen.",
+      "statement": "Let $k$ be a natural number greater than $1$. If $k-1$, $k+1$, and $\\gcd(k,\\sigma(k))$ are prime, prove that $18\\mid k$.",
+      "title": "Divisibility by eighteen in OEIS A394757"
+    },
+    "zh": {
+      "contribution": "冻结命题量化所有大于一的自然数。当该数的前后相邻整数以及它与自身正因数之和的最大公因数均为素数时，结论断言该数能被十八整除。",
+      "credit": "原猜想见 OEIS 条目 A394757。条目署名为 Aied Sulaiman，日期为二零二六年三月三十一日。Trureturing 给出第一条猜想的形式化证明，对应其 Blueprint 的定理 1.4。",
+      "motivation": "这个数列从孪生素数对的中心中，选出与自身正因数之和的最大公因数为素数的数。第一条猜想询问所有满足条件的中心是否都是十八的倍数。",
+      "statement": "设 $k$ 是大于 $1$ 的自然数。若 $k-1$、$k+1$ 和 $\\gcd(k,\\sigma(k))$ 都是素数，证明 $18\\mid k$。",
+      "title": "OEIS A394757 数列项的十八整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-231506-8FBB-SulaimanA394757TwinPrimeSigmaGcdDivisibility",
+  "review_scope": {
+    "boundary_cases": "Centers zero, one and two fail the predecessor primality test. The source example at twelve shows that the twin prime condition alone is insufficient because its greatest common divisor with its divisor sum is four.",
+    "correspondence": {
+      "conclusion": "The number eighteen divides every center that satisfies the three primality tests. The Lean target adopts this implication in the proof direction.",
+      "correspondence": "The frozen sentence and Lean definition have the same center, neighboring primes, prime greatest common divisor and divisibility direction as the first OEIS conjecture.",
+      "definitions": "A twin prime center has prime immediate neighbors. The divisor sum is the sum of the positive divisors and the greatest common divisor uses that sum and the center itself.",
+      "hypotheses": "The natural number exceeds one and both adjacent numbers and the greatest common divisor with its positive divisor sum are prime. The source program independently confirms the three prime tests.",
+      "reviewer": "site-review-hcqN1nmOMBE1FG3tF-MsWZ7GZG8EE3__ZhkYAE54-x4",
+      "scope": "The first conjecture covers all qualifying centers. The second COMMENTS conjecture concerns the possible values of the greatest common divisor and has its own permanent problem number.",
+      "source_statement": "The sequence heading defines the qualifying centers. The first conjecture in the COMMENTS section asserts that all terms are divisible by eighteen."
+    },
+    "dependencies": "Mathlib supplies the divisor sum, primality, greatest common divisor and divisibility. The fixed Trureturing theorem is evidence for the proof and is separate from the definitions of the frozen target.",
+    "domains": "The center is a natural number. A positive lower bound ensures ordinary subtraction, and the primality of the predecessor already forces the center to be at least three.",
+    "nonvacuity": "The source example at eighteen has neighboring primes seventeen and nineteen, positive divisor sum thirty-nine and greatest common divisor three. It satisfies every premise and is divisible by eighteen.",
+    "preparer": "site-publication-28ec1261bebba5e8c77c7c0d7c4d2177e42d5291",
+    "reviewer": "site-review-hcqN1nmOMBE1FG3tF-MsWZ7GZG8EE3__ZhkYAE54-x4",
+    "source_sha256": "5ee72c4a50aa175f26889590f884d24a8650a3f8ec8ca28e37e7292bf5d1a047",
+    "target_digest": "f0073974321a3c0053641c06ad3db94aeba3f0edfb3254d724415141e4a0e028"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aied Sulaiman"
+    ],
+    "locator": "A394757, first conjecture in COMMENTS, “Conjecture: all terms are divisible by 18.” The sequence heading defines the terms. AUTHOR credits Aied Sulaiman, March 31, 2026.",
+    "path": "README.md",
+    "prior_credit": "The OEIS AUTHOR field credits Aied Sulaiman. Trureturing supplies a Lean proof of the divisibility conjecture.",
+    "revision": "28ec1261bebba5e8c77c7c0d7c4d2177e42d5291",
+    "sha256": "5ee72c4a50aa175f26889590f884d24a8650a3f8ec8ca28e37e7292bf5d1a047"
+  },
+  "source_digest": "5ee72c4a50aa175f26889590f884d24a8650a3f8ec8ca28e37e7292bf5d1a047",
+  "sources": {
+    "README.md": {
+      "sha256": "5ee72c4a50aa175f26889590f884d24a8650a3f8ec8ca28e37e7292bf5d1a047"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.ArithmeticFunction.Misc\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 < k →\n    Nat.Prime (k - 1) →\n    Nat.Prime (k + 1) →\n    Nat.Prime (Nat.gcd k (ArithmeticFunction.sigma 1 k)) →\n    18 ∣ k\n",
+    "state": "preparing",
+    "target_digest": "f0073974321a3c0053641c06ad3db94aeba3f0edfb3254d724415141e4a0e028"
+  },
+  "target_id": "proposition"
+}
